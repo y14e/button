@@ -32,9 +32,7 @@ export class Button {
 
   #initialize(): void {
     this.#controller = new AbortController();
-    this.#element.addEventListener('keydown', this.#onKeyDown, {
-      signal: this.#controller.signal,
-    });
+    this.#element.addEventListener('keydown', this.#onKeyDown, { signal: this.#controller.signal });
     this.#element.setAttribute('data-button-initialized', '');
   }
 
