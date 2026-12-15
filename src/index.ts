@@ -40,6 +40,7 @@ export class Button {
     const { key, altKey, ctrlKey, metaKey, shiftKey, repeat } = event;
 
     if (altKey || ctrlKey || metaKey || shiftKey) {
+      key === 'Enter' && !metaKey && repeat && event.preventDefault();
       return;
     }
 
