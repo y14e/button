@@ -37,7 +37,7 @@ export class Button {
   }
 
   #onKeyDown = (event: KeyboardEvent): void => {
-    const { key, altKey, ctrlKey, metaKey, shiftKey } = event;
+    const { key, altKey, ctrlKey, metaKey, shiftKey, repeat } = event;
 
     if (altKey || ctrlKey || metaKey || shiftKey) {
       return;
@@ -54,6 +54,6 @@ export class Button {
     }
 
     event.preventDefault();
-    active.click();
+    repeat || active.click();
   };
 }
