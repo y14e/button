@@ -48,13 +48,13 @@ export class Button {
       return;
     }
 
+    event.preventDefault();
     const active = getActiveElement();
 
     if (!(active instanceof HTMLElement)) {
       return;
     }
 
-    event.preventDefault();
     repeat || active.click();
   };
 }
