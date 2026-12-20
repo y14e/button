@@ -1,21 +1,30 @@
 import { getActiveElement } from 'power-focusable';
+import { defaults } from './defaults';
+import { resolveOptions } from './options';
+import type { ButtonOptions as Options } from './types';
 
 export class Button {
+  static defaults: Partial<Options> = {};
+
   #element!: HTMLElement;
+  #settings!: Options;
   #controller: AbortController | null = null;
   #isDestroyed = false;
 
-  constructor(element: HTMLElement) {
+  constructor(element: HTMLElement, options: Partial<Options> = {}) {
     if (!(element instanceof HTMLElement)) {
       throw new TypeError('Invalid element');
     }
 
-    if (element.hasAttribute('data-button-initialized')) {
+    const settings = resolveOptions(resolveOptions(defaults, Button.defaults), options);
+
+    if (!settings.internal && element.hasAttribute('data-button-initialized')) {
       console.warn('Already initialized');
       return;
     }
 
     this.#element = element;
+    this.#settings = settings;
     this.#initialize();
   }
 
@@ -33,7 +42,7 @@ export class Button {
   #initialize(): void {
     this.#controller = new AbortController();
     this.#element.addEventListener('keydown', this.#onKeyDown, { signal: this.#controller.signal });
-    this.#element.setAttribute('data-button-initialized', '');
+    this.#settings.internal || this.#element.setAttribute('data-button-initialized', '');
   }
 
   #onKeyDown = (event: KeyboardEvent): void => {
@@ -58,3 +67,5 @@ export class Button {
     repeat || active.click();
   };
 }
+
+export type { Options as ButtonOptions };
